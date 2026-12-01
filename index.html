@@ -56,9 +56,21 @@ h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:7px 0 12px}
 .note{font-size:.82rem;color:#8b7b6c;margin-top:14px}
 footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.foot img{width:150px;filter:brightness(0) invert(1)}.visit-counter{font-size:.88rem;white-space:nowrap}.visit-counter b{font-variant-numeric:tabular-nums;font-size:1.05rem}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}nav{display:none}.hero-grid,.about,.two{grid-template-columns:1fr}.hero{padding:44px 0}.hero-logo{max-width:430px;order:-1}.pdf-row{flex-wrap:wrap}.pdf-row .btn{margin-left:0}.qr-row{align-items:flex-start}.about-shot img{height:220px}}
+
+.license-section{background:rgba(255,255,255,.82);border-top:1px solid var(--line)}
+.license-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.license-card{background:#fff;border:1px solid #f0dcc5;border-radius:12px;padding:24px;box-shadow:0 8px 24px #4a2b1410}
+.license-card h3{margin:0 0 8px;font-size:1.3rem}
+.license-price{font-size:2.5rem;font-weight:900;letter-spacing:-.04em;color:#b85f00;margin:8px 0}
+.license-detail{color:var(--muted);margin:0}
+.solidarity{margin-top:24px;background:#fff8ef;border:1px solid #f3dfc7;border-left:5px solid var(--orange);border-radius:10px;padding:22px}
+.solidarity h3{margin:0 0 8px;font-size:1.35rem}
+.solidarity p{margin:0;color:#594d42;line-height:1.65}
+@media(max-width:760px){.license-grid{grid-template-columns:1fr}}
+
 </style></head>
 <body>
-<header><div class="wrap nav"><a href="#"><img class="logo-small" src="logo-iliplapoly.png" alt="Iliplapoly"></a><nav><a href="#que-es">Qué es</a><a href="#instrucciones">Instrucciones</a><a href="#instalar">Instalación</a><a href="#jugar">Dónde jugar</a></nav></div></header>
+<header><div class="wrap nav"><a href="#"><img class="logo-small" src="logo-iliplapoly.png" alt="Iliplapoly"></a><nav><a href="#que-es">Qué es</a><a href="#instrucciones">Instrucciones</a><a href="#instalar">Instalación</a><a href="#jugar">Dónde jugar</a><a href="#licencias">Licencias</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Juego de mesa cultural de Niebla</div><h1>Todos los caminos llevan a tus propiedades.</h1><p>Descubre Iliplapoly, un juego de mesa inspirado en las calles, monumentos y rincones de Niebla. Conoce sus reglas y disfruta de la experiencia en formato físico o digital.</p><div class="actions"><a class="btn" href="#que-es">Descubrir el juego</a><a class="btn light" href="#instalar">Instalar la aplicación</a></div></div><img class="hero-logo" src="logo-iliplapoly.png" alt="Logotipo Iliplapoly"></div></section>
 <section id="que-es"><div class="wrap about"><div><div class="kicker">01 · Conoce Iliplapoly</div><h2>¿Qué es Iliplapoly?</h2><p class="lead">Iliplapoly es mucho más que un juego de mesa. Es una iniciativa creada por dos jóvenes de Niebla, Leticia y Rubén, que han querido convertir la historia y las calles de su localidad en una experiencia para compartir y disfrutar.</p><p class="lead" style="margin-top:14px">A través de un tablero inspirado en Niebla, recorrerás sus calles, descubrirás sus lugares más emblemáticos, comprarás propiedades y pondrás a prueba tus conocimientos respondiendo preguntas sobre la historia y el patrimonio de la ciudad.</p><h3 style="margin:22px 0 8px;font-size:1.35rem">Dos formas de jugar, una misma aventura:</h3><p class="lead"><b>Versión física:</b> reúne de 2 a 4 jugadores alrededor del tablero y disfruta de una partida cara a cara.</p><p class="lead" style="margin-top:10px"><b>Versión digital:</b> juega en solitario contra el BOT o reta a tus amigos, estén donde estén. Podrás compartir partidas a distancia a través de Internet; cada jugador deberá disponer de su propia licencia del juego.</p><p style="margin-top:18px;font-weight:850;color:#b85f00">Iliplapoly: descubre Niebla, juega su historia y conquista sus calles.</p></div><div class="about-gallery">
@@ -86,6 +98,13 @@ footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-
 <article class="panel game-card"><h3>Juego físico</h3><p class="sub">Hazte con tu ejemplar y disfruta de Iliplapoly alrededor de una mesa.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-fisico.webp" alt="Código QR para comprar Iliplapoly en Pepitasprint"></div><div class="qr-text">Escanea el código para visitar la ficha del juego físico en Pepitasprint.<br><a href="https://pepitasprint.netlify.app/producto.html?id=67" target="_blank" rel="noopener">Comprar juego físico ↗</a></div></div></article>
 <article class="panel game-card"><h3>Juego online</h3><p class="sub">Juega en solitario contra el BOT o comparte partidas online con amigos. Cada jugador necesita su propia licencia.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-digital.webp" alt="Código QR para acceder al juego Iliplapoly digital"></div><div class="qr-text">Escanea el código para entrar al juego online. Cada participante debe tener su propia licencia.<br><a href="https://iliplapoly.lovable.app/" target="_blank" rel="noopener">Jugar online ↗</a></div></div></article>
 </div><p class="note">Los dos códigos QR enlazan directamente con la tienda del juego físico y con la versión digital de Iliplapoly.</p></div></section>
+<section id="licencias" class="license-section"><div class="wrap"><div class="section-head"><div class="kicker">05 · Acceso al juego digital</div><h2>Licencias Iliplapoly</h2><p class="lead">Elige la licencia que mejor se adapte a tu forma de jugar. Cada licencia permite acceder al juego digital en el número de dispositivos indicado.</p></div>
+<div class="license-grid">
+<article class="license-card"><h3>Licencia individual</h3><div class="license-price">5 €</div><p class="license-detail">Acceso para <b>1 dispositivo</b>.</p></article>
+<article class="license-card"><h3>Licencia familiar</h3><div class="license-price">10 €</div><p class="license-detail">Acceso para <b>hasta 4 dispositivos</b>.</p></article>
+</div>
+<div class="solidarity"><h3>Iliplapoly, también con un propósito solidario</h3><p>Queremos acercar la historia y el patrimonio de Niebla a más personas. Por eso, las licencias de Iliplapoly se entregarán a una organización beneficiaria, cuya identidad comunicaremos próximamente.</p></div>
+</div></section>
 </main><footer><div class="wrap foot"><img src="logo-iliplapoly.png" alt="Iliplapoly"><span>Juego de mesa cultural de Niebla · Dos formas de jugar, una misma aventura</span><span class="visit-counter" aria-live="polite">Visitas: <b id="visitas-total">—</b></span></div></footer>
 <script>const LINKS={venta:"https://pepitasprint.netlify.app/producto.html?id=67",juego:"https://iliplapoly.lovable.app/"};document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.addEventListener("click",e=>{e.preventDefault();alert("Añadiremos este enlace cuando tengamos la dirección definitiva.")})});</script>
 
