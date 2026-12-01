@@ -54,7 +54,7 @@ h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:7px 0 12px}
 .qr{width:112px;height:112px;background:white;border:1px dashed #d2a16a;border-radius:5px;display:grid;place-items:center;text-align:center;color:#9a7958;font-size:.75rem;flex:none;padding:8px}
 .qr svg{width:76px;height:76px}.qr img{display:block;width:100%;height:auto;max-width:150px;object-fit:contain}.qr-text{font-size:.9rem;color:var(--muted)}.qr-text a{display:inline-block;color:#b85f00;font-weight:850;margin-top:7px}
 .note{font-size:.82rem;color:#8b7b6c;margin-top:14px}
-footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.foot img{width:150px;filter:brightness(0) invert(1)}
+footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.foot img{width:150px;filter:brightness(0) invert(1)}.visit-counter{font-size:.88rem;white-space:nowrap}.visit-counter b{font-variant-numeric:tabular-nums;font-size:1.05rem}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}nav{display:none}.hero-grid,.about,.two{grid-template-columns:1fr}.hero{padding:44px 0}.hero-logo{max-width:430px;order:-1}.pdf-row{flex-wrap:wrap}.pdf-row .btn{margin-left:0}.qr-row{align-items:flex-start}.about-shot img{height:220px}}
 </style></head>
 <body>
@@ -86,6 +86,34 @@ footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-
 <article class="panel game-card"><h3>Juego físico</h3><p class="sub">Hazte con tu ejemplar y disfruta de Iliplapoly alrededor de una mesa.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-fisico.webp" alt="Código QR para comprar Iliplapoly en Pepitasprint"></div><div class="qr-text">Escanea el código para visitar la ficha del juego físico en Pepitasprint.<br><a href="https://pepitasprint.netlify.app/producto.html?id=67" target="_blank" rel="noopener">Comprar juego físico ↗</a></div></div></article>
 <article class="panel game-card"><h3>Juego online</h3><p class="sub">Juega en solitario contra el BOT o comparte partidas online con amigos. Cada jugador necesita su propia licencia.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-digital.webp" alt="Código QR para acceder al juego Iliplapoly digital"></div><div class="qr-text">Escanea el código para entrar al juego online. Cada participante debe tener su propia licencia.<br><a href="https://iliplapoly.lovable.app/" target="_blank" rel="noopener">Jugar online ↗</a></div></div></article>
 </div><p class="note">Los dos códigos QR enlazan directamente con la tienda del juego físico y con la versión digital de Iliplapoly.</p></div></section>
-</main><footer><div class="wrap foot"><img src="logo-iliplapoly.png" alt="Iliplapoly"><span>Juego de mesa cultural de Niebla · Dos formas de jugar, una misma aventura</span></div></footer>
+</main><footer><div class="wrap foot"><img src="logo-iliplapoly.png" alt="Iliplapoly"><span>Juego de mesa cultural de Niebla · Dos formas de jugar, una misma aventura</span><span class="visit-counter" aria-live="polite">Visitas: <b id="visitas-total">—</b></span></div></footer>
 <script>const LINKS={venta:"https://pepitasprint.netlify.app/producto.html?id=67",juego:"https://iliplapoly.lovable.app/"};document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.addEventListener("click",e=>{e.preventDefault();alert("Añadiremos este enlace cuando tengamos la dirección definitiva.")})});</script>
+
+<script>
+(async function () {
+  const SUPABASE_URL = "https://lsstszmwflizcwbrdjug.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Tv5fqtrjuPCVD-7lwHg33w_lIlbFTkf";
+  const counter = document.getElementById("visitas-total");
+  if (!counter) return;
+  try {
+    const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/registrar_visita", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: "{}",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("No se pudo registrar la visita (" + response.status + ")");
+    const total = await response.json();
+    counter.textContent = Number(total).toLocaleString("es-ES");
+  } catch (error) {
+    console.error("Contador Iliplapoly:", error);
+    counter.textContent = "—";
+  }
+})();
+</script>
+
 </body></html>
