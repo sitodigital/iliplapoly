@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f88700">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Iliplapoly | Juego de mesa cultural de Niebla</title>
+<style>
+:root{--orange:#f88700;--orange2:#ffad42;--orange3:#ffd39a;--cream:#fffaf3;--white:#fff;--ink:#30271f;--muted:#776b60;--line:#f0d7b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;position:relative}
+body:before{content:"";position:fixed;inset:0;background:url("tablero-fondo.png") center center/cover no-repeat;opacity:.38;pointer-events:none;z-index:-1}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo-small{width:205px;max-height:62px;object-fit:contain;object-position:left center}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;font-size:.9rem;font-weight:650;color:#594331}nav a:hover{color:var(--orange)}
+.hero{padding:65px 0 74px;background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(255,242,224,.9));border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px}
+.hero-logo{width:min(100%,560px);height:auto;object-fit:contain}
+.eyebrow,.kicker{color:#c96d00;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:850}
+h1,h2,h3,.display{font-family:"Arial Narrow","Roboto Condensed",Impact,Haettenschweiler,sans-serif;letter-spacing:.015em}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;margin:12px 0;color:#3b2b1d}
+.hero p{max-width:570px;color:#66584b;font-size:1.08rem}
+.btn{display:inline-block;text-decoration:none;padding:12px 19px;border-radius:6px;background:var(--orange);color:white;font-weight:800;box-shadow:0 4px 0 #d56e00}
+.btn.light{background:white;color:#a95300;border:1px solid var(--orange3);box-shadow:none}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:24px}
+section{padding:68px 0}.section-head{max-width:690px;margin-bottom:28px}
+h2{font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;margin:7px 0 12px}
+.lead{color:var(--muted);margin:0}
+.about{display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center}
+.about-gallery{display:grid;grid-template-columns:1fr;gap:14px}.about-shot{margin:0;padding:10px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 26px #8e5c2520}.about-shot img{display:block;width:100%;height:235px;object-fit:contain;object-position:center;border-radius:7px;background:#fff}.about-shot figcaption{padding:8px 3px 1px;color:#a95300;font-weight:800;font-size:.92rem}
+.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 8px 25px #9b5b1710}
+.pdf-row{display:flex;align-items:center;gap:18px}.pdf-icon{width:55px;height:62px;display:grid;place-items:center;border-radius:7px;background:#fff0dd;color:#bb6500;font-weight:900;border:1px solid var(--orange3);flex:none}
+.pdf-row h3{margin:0;font-size:1.2rem}.pdf-row p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.pdf-row .btn{margin-left:auto;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.install-card h3,.game-card h3{font-size:1.35rem;margin:0 0 4px}.sub{color:var(--muted);margin:0}
+.phone-stage{margin:20px auto;background:#fff5e9;border:1px solid #f4dfc5;border-radius:10px;min-height:320px;display:grid;place-items:center;padding:15px}
+.phone{width:168px;height:285px;border:7px solid #28231f;border-radius:25px;background:white;overflow:hidden;position:relative;box-shadow:0 9px 18px #3a241c25}.phone img.actual-screen{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.notch{width:60px;height:12px;background:#28231f;border-radius:0 0 9px 9px;margin:auto}
+.screen{padding:10px;color:#493b30;font-size:9px}.bar{background:#f4f0eb;border-radius:7px;padding:6px;color:#776b60}
+.apphead{margin-top:13px;background:var(--orange);color:white;padding:13px 5px;text-align:center;font-family:Impact,sans-serif;font-size:19px;letter-spacing:1px}
+.mini{font-size:8px;color:#88796b;text-align:center;margin:10px}
+.fake{height:6px;border-radius:6px;background:#eee6dd;margin:9px 3px}.fake.short{width:62%}
+.install{background:var(--orange);color:white;text-align:center;font-weight:800;padding:8px;border-radius:5px;margin:12px 2px}
+.menu{position:absolute;right:6px;top:42px;width:125px;background:#fff;border:1px solid #ddd;border-radius:6px;padding:9px;box-shadow:0 6px 18px #0002;font-size:8px}
+.menu b{display:block;background:#fff0dd;padding:7px;border-radius:4px;margin-top:5px;color:#9e5100}
+.steps{display:flex;gap:10px;margin-top:12px;font-size:.91rem;color:#594d42}.num{width:24px;height:24px;border-radius:50%;background:#ffe5c5;color:#a95200;font-weight:900;display:grid;place-items:center;flex:none}
+.games{background:rgba(255,239,219,.82);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.game-card{display:flex;flex-direction:column}
+.qr-row{display:flex;gap:17px;align-items:center;margin-top:20px;background:#fff8ef;border:1px solid #f3dfc7;padding:15px;border-radius:9px}
+.qr{width:112px;height:112px;background:white;border:1px dashed #d2a16a;border-radius:5px;display:grid;place-items:center;text-align:center;color:#9a7958;font-size:.75rem;flex:none;padding:8px}
+.qr svg{width:76px;height:76px}.qr img{display:block;width:100%;height:auto;max-width:150px;object-fit:contain}.qr-text{font-size:.9rem;color:var(--muted)}.qr-text a{display:inline-block;color:#b85f00;font-weight:850;margin-top:7px}
+.note{font-size:.82rem;color:#8b7b6c;margin-top:14px}
+footer{padding:28px 0;background:#f88700;color:white}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.foot img{width:150px;filter:brightness(0) invert(1)}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}nav{display:none}.hero-grid,.about,.two{grid-template-columns:1fr}.hero{padding:44px 0}.hero-logo{max-width:430px;order:-1}.pdf-row{flex-wrap:wrap}.pdf-row .btn{margin-left:0}.qr-row{align-items:flex-start}.about-shot img{height:220px}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a href="#"><img class="logo-small" src="logo-iliplapoly.png" alt="Iliplapoly"></a><nav><a href="#que-es">Qué es</a><a href="#instrucciones">Instrucciones</a><a href="#instalar">Instalación</a><a href="#jugar">Dónde jugar</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Juego de mesa cultural de Niebla</div><h1>Todos los caminos llevan a tus propiedades.</h1><p>Descubre Iliplapoly, un juego de mesa inspirado en las calles, monumentos y rincones de Niebla. Conoce sus reglas y disfruta de la experiencia en formato físico o digital.</p><div class="actions"><a class="btn" href="#que-es">Descubrir el juego</a><a class="btn light" href="#instalar">Instalar la aplicación</a></div></div><img class="hero-logo" src="logo-iliplapoly.png" alt="Logotipo Iliplapoly"></div></section>
+<section id="que-es"><div class="wrap about"><div><div class="kicker">01 · Conoce Iliplapoly</div><h2>¿Qué es Iliplapoly?</h2><p class="lead">Iliplapoly es mucho más que un juego de mesa. Es una iniciativa creada por dos jóvenes de Niebla, Leticia y Rubén, que han querido convertir la historia y las calles de su localidad en una experiencia para compartir y disfrutar.</p><p class="lead" style="margin-top:14px">A través de un tablero inspirado en Niebla, recorrerás sus calles, descubrirás sus lugares más emblemáticos, comprarás propiedades y pondrás a prueba tus conocimientos respondiendo preguntas sobre la historia y el patrimonio de la ciudad.</p><h3 style="margin:22px 0 8px;font-size:1.35rem">Dos formas de jugar, una misma aventura:</h3><p class="lead"><b>Versión física:</b> reúne de 2 a 4 jugadores alrededor del tablero y disfruta de una partida cara a cara.</p><p class="lead" style="margin-top:10px"><b>Versión digital:</b> juega en solitario contra el BOT o reta a tus amigos, estén donde estén. Podrás compartir partidas a distancia a través de Internet; cada jugador deberá disponer de su propia licencia del juego.</p><p style="margin-top:18px;font-weight:850;color:#b85f00">Iliplapoly: descubre Niebla, juega su historia y conquista sus calles.</p></div><div class="about-gallery">
+<figure class="about-shot"><img src="iliplapoly-digital.webp" alt="Partida de Iliplapoly en su versión digital"><figcaption>Iliplapoly · Versión digital</figcaption></figure>
+<figure class="about-shot"><img src="iliplapoly-fisico.webp" alt="Tablero, billetes, tarjetas, dados y fichas de Iliplapoly físico"><figcaption>Iliplapoly · Versión física</figcaption></figure>
+</div></div></section>
+<section id="instrucciones" style="background:rgba(255,255,255,.75)"><div class="wrap"><div class="section-head"><div class="kicker">02 · Reglamento</div><h2>Instrucciones del juego</h2><p class="lead">Consulta el documento con los significados de las casillas, las acciones, el dinero inicial y el contenido del juego.</p></div><div class="panel pdf-row"><div class="pdf-icon">PDF</div><div><h3>Instrucciones de Iliplapoly</h3><p>Reglamento original en PDF · 1 página</p></div><a class="btn" href="instrucciones-iliplapoly.pdf" target="_blank" rel="noopener">Ver instrucciones</a></div></div></section>
+<section id="instalar"><div class="wrap"><div class="section-head"><div class="kicker">03 · Instálalo en tus dispositivos</div><h2>Cómo instalar Iliplapoly</h2><p class="lead">Añade Iliplapoly a tu móvil o accede desde tu ordenador para tener el juego siempre a mano.</p></div><div class="two">
+<article class="panel install-card"><h3>Opción 1. Desde el botón de la app</h3><p class="sub">Instalación directa desde la propia página.</p><div class="phone-stage"><div class="phone"><img class="actual-screen" src="captura-instalacion-iliplapoly.webp" alt="Captura real de la pantalla de inicio de Iliplapoly con el botón Instalar"></div></div><div class="steps"><span class="num">1</span><span>Abre la web de Iliplapoly en el navegador de tu móvil.</span></div><div class="steps"><span class="num">2</span><span>Pulsa el botón <b>Instalar aplicación</b>.</span></div><div class="steps"><span class="num">3</span><span>Confirma la instalación. El icono aparecerá en tu móvil.</span></div></article>
+<article class="panel install-card"><h3>Opción 2. Desde el menú del navegador</h3><p class="sub">Utiliza las opciones del navegador de tu móvil.</p><div class="phone-stage"><div class="phone"><div class="notch"></div><div class="screen"><div class="bar">🔒 iliplapoly.es　⋮</div><div class="apphead">ILIPLAPOLY</div><div class="mini">Juego de mesa cultural de Niebla</div><div class="fake"></div><div class="fake short"></div><div class="menu">Nueva pestaña<br><br>Historial<br><br>Compartir…<br><br><b>＋ Instalar aplicación</b><br><br>Configuración</div></div></div></div><div class="steps"><span class="num">1</span><span>Abre la web y pulsa los tres puntos (⋮) de la parte superior derecha.</span></div><div class="steps"><span class="num">2</span><span>Selecciona <b>Instalar aplicación</b> o «Añadir a pantalla de inicio» si aparece así.</span></div><div class="steps"><span class="num">3</span><span>Sigue las indicaciones para completar la instalación.</span></div></article></div><p class="note">Las pantallas son ilustraciones orientativas. La apariencia y el texto de los menús pueden variar según el móvil y el navegador.</p>
+<div class="panel computer-install" style="margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+  <div style="display:flex;gap:16px;align-items:flex-start;flex:1;min-width:240px">
+    <div class="pdf-icon" aria-hidden="true" style="font-size:1.6rem">⌘</div>
+    <div>
+      <div class="kicker">También puedes jugar en ordenador</div>
+      <h3 style="margin:3px 0 6px;font-size:1.4rem">Iliplapoly en tu PC o Mac</h3>
+      <p class="sub">No necesitas limitarte al móvil. Abre el juego desde este enlace en el navegador de tu ordenador. Si tu navegador ofrece la opción, puedes instalar Iliplapoly o crear un acceso directo para tenerlo siempre a mano.</p>
+      <p class="sub" style="margin-top:8px;font-size:.88rem">En Chrome o Edge, busca el icono de instalación en la barra de direcciones o abre el menú del navegador y selecciona <b>Instalar Iliplapoly</b> (el nombre puede variar).</p>
+    </div>
+  </div>
+  <a class="btn" href="https://iliplapoly.lovable.app/" target="_blank" rel="noopener" style="white-space:nowrap">Abrir juego en el ordenador ↗</a>
+</div>
+</div></section>
+<section id="jugar" class="games"><div class="wrap"><div class="section-head"><div class="kicker">04 · Elige tu experiencia</div><h2>Juega a Iliplapoly</h2><p class="lead">Disfruta del juego de mesa o accede a la versión online.</p></div><div class="two">
+<article class="panel game-card"><h3>Juego físico</h3><p class="sub">Hazte con tu ejemplar y disfruta de Iliplapoly alrededor de una mesa.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-fisico.webp" alt="Código QR para comprar Iliplapoly en Pepitasprint"></div><div class="qr-text">Escanea el código para visitar la ficha del juego físico en Pepitasprint.<br><a href="https://pepitasprint.netlify.app/producto.html?id=67" target="_blank" rel="noopener">Comprar juego físico ↗</a></div></div></article>
+<article class="panel game-card"><h3>Juego online</h3><p class="sub">Juega en solitario contra el BOT o comparte partidas online con amigos. Cada jugador necesita su propia licencia.</p><div class="qr-row"><div class="qr" style="width:132px;height:132px;padding:0;border:0;background:transparent"><img src="qr-juego-digital.webp" alt="Código QR para acceder al juego Iliplapoly digital"></div><div class="qr-text">Escanea el código para entrar al juego online. Cada participante debe tener su propia licencia.<br><a href="https://iliplapoly.lovable.app/" target="_blank" rel="noopener">Jugar online ↗</a></div></div></article>
+</div><p class="note">Los dos códigos QR enlazan directamente con la tienda del juego físico y con la versión digital de Iliplapoly.</p></div></section>
+</main><footer><div class="wrap foot"><img src="logo-iliplapoly.png" alt="Iliplapoly"><span>Juego de mesa cultural de Niebla · Dos formas de jugar, una misma aventura</span></div></footer>
+<script>const LINKS={venta:"https://pepitasprint.netlify.app/producto.html?id=67",juego:"https://iliplapoly.lovable.app/"};document.querySelectorAll("[data-link]").forEach(a=>{const u=LINKS[a.dataset.link];if(u){a.href=u;a.target="_blank";a.rel="noopener"}else a.addEventListener("click",e=>{e.preventDefault();alert("Añadiremos este enlace cuando tengamos la dirección definitiva.")})});</script>
+</body></html>
